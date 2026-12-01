@@ -27,12 +27,12 @@
 /* SOLID RED HERO */
 .hero-stage {
   background-color: #A61D30 !important;
+  background-image: url("img/Strawberry-hero.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.hero-poster {
-  background-color: #A61D30 !important;
-  background-image: none !important;
-}
 
 .hero-scrim {
   background: transparent !important;
@@ -45,8 +45,9 @@
 .card {
   background-color: #a18882;
 }
+
 .eyebrow {
-  color:#A61D30
+  color: #A61D30
 }
 
 .navbar {
@@ -56,5 +57,5 @@
 
 .navbar .btn {
   color: #A61D30;
-  background-color:#f1bcae
+  background-color: #f1bcae
 }
