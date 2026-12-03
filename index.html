@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Expanded&family=Gorditas&display=swap"
     rel="stylesheet">
 
-  <link rel="icon" href="img/Favicon.png" type="image/svg+xml" />
+  <link rel="icon" href="img/favicon.png" type="image/svg+xml" />
   <meta name="theme-color" content="#231a22" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="custom.css" />
@@ -118,7 +118,7 @@
     </div>
     <div class="navbar-center">
       <a class="font-display text-2xl md:text-3xl font-bold tracking-tight" href="index.html">
-        Glenallen Preserves<span class="text-primary">.</span>
+        Glenallen Preserves
       </a>
     </div>
     <div class="navbar-end flex-1 w-auto gap-2">
@@ -133,49 +133,99 @@
   <!-- ===== END NAV ===== -->
 
   <!-- ===== HERO ===== -->
-  <!-- YouTube over the photo in styles.css (.hero-poster). data-video is the id
-         from a YouTube URL: swap it, then fix the footer credit. data-start and
-         data-end pick the looped clip, in seconds; 338 to 410 is sunlit. -->
-  <header data-nav-under class="hero-stage min-h-[80vh] md:min-h-[90vh] grid">
-    <div class="hero-poster" style="background-image: url('img/Strawberry-hero.png');"></div>
-    <div class="hero-scrim"></div>
 
-    <div class="relative z-10 self-center px-6 py-24 md:py-32 w-full">
-      <!-- .hero-rise: the words below rise in, one after another, as the page
-             opens. -->
-      <div class="hero-rise max-w-5xl mx-auto text-center text-white">
-        <p
-          class="inline-flex items-center gap-2 rounded-full bg-black/50 px-4 py-1.5 text-sm font-semibold tracking-wide mb-8">
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 6v6l4 2" />
-          </svg> Open Wednesday to Sunday
-        </p>
-        <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.95] tracking-tight mb-8">
-          Glenallen Preserves
-        </h1>
-        <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">
-          Delicious homemade jellies and jams.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <a class="btn btn-primary btn-lg" href="visit.html#book">Book a table</a>
-          <!-- One call to action. The menu is a second path, so it gets an
-                 outline, not a fill. -->
-          <a class="btn btn-lg btn-outline text-white border-white/70 hover:bg-white hover:text-black"
-            href="menu.html">Read the menu</a>
+  <!-- ===== HERO ===== -->
+  <header class="relative bg-neutral text-white" data-nav-under data-carousel data-autoplay="7000">
+    <div class="carousel w-full h-[100svh] min-h-[38rem] max-h-[62rem]" tabindex="0" role="group"
+      aria-roledescription="carousel" aria-label="Highlights">
+      <div class="carousel-item relative w-full items-center" role="group" aria-roledescription="slide"
+        aria-label="1 of 3">
+        <img class="absolute inset-0 size-full object-cover" src="img/dining-room.jpg" width="1920" height="1080"
+          fetchpriority="high" alt="The dining room, set for dinner under paper lanterns" />
+        <div class="slide-scrim"></div>
+        <div class="relative w-full max-w-6xl mx-auto px-6 pt-24 pb-28">
+          <div class="hero-rise text-center mx-auto max-w-5xl">
+            <p
+              class="inline-flex items-center gap-2 rounded-full bg-black/50 px-4 py-1.5 text-sm font-semibold tracking-wide mb-8">
+              Open Wednesday to Sunday</p>
+            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.95] tracking-tight mb-8">A
+              headline that tastes like the food</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">One sentence. What kind of cooking, and who it is
+              for.</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <a class="btn btn-lg btn-primary" href="visit.html#book">Book a table</a>
+              <a class="btn btn-lg btn-outline text-white border-white/70 hover:bg-white hover:text-black"
+                href="menu.html">Read the menu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item relative w-full items-center" role="group" aria-roledescription="slide"
+        aria-label="2 of 3">
+        <img class="absolute inset-0 size-full object-cover" src="img/bar-wide.jpg" width="1920" height="1080"
+          loading="lazy" alt="The back room: one long table lined with wine racks" />
+        <div class="slide-scrim"></div>
+        <div class="relative w-full max-w-6xl mx-auto px-6 pt-24 pb-28">
+          <div class="text-center mx-auto max-w-5xl">
+            <p
+              class="inline-flex items-center gap-2 rounded-full bg-black/50 px-4 py-1.5 text-sm font-semibold tracking-wide mb-8">
+              Private dining</p>
+            <h2 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.95] tracking-tight mb-8">The
+              back room, for twelve</h2>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">Who it is for, and how far ahead to ask.</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <a class="btn btn-lg btn-primary" href="visit.html#book">Ask about the back room</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item relative w-full items-center" role="group" aria-roledescription="slide"
+        aria-label="3 of 3">
+        <img class="absolute inset-0 size-full object-cover" src="img/kitchen-wide.jpg" width="1920" height="1080"
+          loading="lazy" alt="A cook at work on the pass" />
+        <div class="slide-scrim"></div>
+        <div class="relative w-full max-w-6xl mx-auto px-6 pt-24 pb-28">
+          <div class="text-center mx-auto max-w-5xl">
+            <p
+              class="inline-flex items-center gap-2 rounded-full bg-black/50 px-4 py-1.5 text-sm font-semibold tracking-wide mb-8">
+              The kitchen</p>
+            <h2 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.95] tracking-tight mb-8">
+              Cooked by people you can name</h2>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">One sentence about who cooks here, and what they are
+              stubborn about.</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <a class="btn btn-lg btn-primary" href="#dishes">What we are cooking</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-
-    <!-- The scroll cue: a nudge toward the rest of the page, on wide screens. -->
-    <a class="hero-cue hidden md:grid place-items-center size-11 rounded-full border border-white/60 hover:bg-white/10"
-      href="#main" aria-label="Scroll down"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m6 9 6 6 6-6" />
-      </svg></a>
+    <div class="absolute inset-x-0 bottom-0 pb-8">
+      <div class="max-w-6xl mx-auto px-6 flex items-center justify-between gap-4" data-carousel-controls hidden>
+        <div class="flex items-center gap-2" data-dots></div>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-circle btn-sm btn-ghost border border-white/60 text-white" type="button" data-pause
+            aria-pressed="false" aria-label="Pause the slides"><svg class="size-4 i-pause" viewBox="0 0 24 24"
+              fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg><svg class="size-4 i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" />
+            </svg></button>
+          <button class="btn btn-circle btn-ghost border border-white/60 text-white" type="button" data-prev
+            aria-label="Previous slide"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg></button>
+          <button class="btn btn-circle btn-ghost border border-white/60 text-white" type="button" data-next
+            aria-label="Next slide"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg></button>
+        </div>
+      </div>
+    </div>
   </header>
-  <!-- ===== END HERO ===== -->
 
   <main id="main">
     <!-- ===== FACTS ===== -->

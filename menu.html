@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Menu — Glenallen Preserves</title>
+  <title>Flavors - Glenallen Preserves</title>
   <meta name="description" content="What is on the menu. One sentence, written for a search result." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Menu — Glenallen Preserves" />
+  <meta property="og:title" content="Flavors - Glenallen Preserves" />
   <meta property="og:description" content="What is on the menu. One sentence, written for a search result." />
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
@@ -19,9 +19,10 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter:wght@400..700&display=swap"
     rel="stylesheet" />
 
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="img/favicon.png" type="image/svg+xml" />
   <meta name="theme-color" content="#231a22" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
 </head>
 
 <body class="bg-base-100 text-base-content">
@@ -47,10 +48,8 @@
           class="menu dropdown-content bg-base-100 text-base-content border border-base-content/10 rounded-box z-40 mt-3 w-56 p-2 shadow-xl text-base">
           <li class="menu-title">Homes</li>
           <li><a href="index.html">Home 1</a></li>
-          <li><a href="index-2.html">Home 2</a></li>
-          <li><a href="index-3.html">Home 3</a></li>
           <li class="menu-title">Pages</li>
-          <li><a href="menu.html" aria-current="page">Menu</a></li>
+          <li><a href="menu.html" aria-current="page">Flavors</a></li>
           <li><a href="visit.html">Visit</a></li>
           <li><a href="elements.html">Elements</a></li>
         </ul>
@@ -58,7 +57,7 @@
       <!-- ===== END PHONE MENU ===== -->
       <!-- ===== LINKS, LEFT (wide screens) ===== -->
       <ul class="menu menu-horizontal hidden lg:flex gap-1 text-base">
-        <li><a href="menu.html" aria-current="page">Menu</a></li>
+        <li><a href="menu.html" aria-current="page">Flavors</a></li>
         <li><a href="visit.html">Visit</a></li>
       </ul>
       <!-- ===== END LINKS, LEFT (wide screens) ===== -->
@@ -66,7 +65,7 @@
       <!-- Each home page has its own hero. Keep the one you like best
              as index.html, then delete the rest and this dropdown. -->
       <details class="dropdown hidden lg:block">
-        <summary class="btn btn-ghost text-inherit text-base font-normal gap-1">Homes <svg class="size-4"
+        <summary class="btn btn-ghost text-inherit text-base font-normal gap-1">Home <svg class="size-4"
             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />
@@ -82,23 +81,7 @@
                 <span class="block text-sm text-base-content/70">A film of the dining room behind the headline</span>
               </a>
             </li>
-            <li>
-              <a class="block rounded-box p-2 hover:bg-base-200 focus-visible:bg-base-200" href="index-2.html">
-                <img class="aspect-video w-full rounded-field object-cover" src="img/kitchen-wide.jpg" width="1920"
-                  height="1080" loading="lazy" alt="" />
-                <span class="mt-2 block font-semibold">Home 2</span>
-                <span class="block text-sm text-base-content/70">Three photos that turn by themselves</span>
-              </a>
-            </li>
-            <li>
-              <a class="block rounded-box p-2 hover:bg-base-200 focus-visible:bg-base-200" href="index-3.html">
-                <img class="aspect-video w-full rounded-field object-cover" src="img/dish-risotto.jpg" width="900"
-                  height="675" loading="lazy" alt="" />
-                <span class="mt-2 block font-semibold">Home 3</span>
-                <span class="block text-sm text-base-content/70">Tonight's specials on a chalkboard beside a
-                  plate</span>
-              </a>
-            </li>
+
           </ul>
         </div>
       </details>
@@ -125,17 +108,17 @@
          home page gets the big treatment. The photo is decoration, so alt="";
          the words stay white on the scrim. Swap the photo, keep the scrim. -->
   <header class="page-hero relative overflow-hidden bg-neutral text-white">
-    <img class="absolute inset-0 size-full object-cover" src="img/Grape-hero.png" width="1520" height="880"
+    <img class="absolute inset-0 size-full object-cover" src="img/Grape-hero.png" width="1920" height="1080"
       fetchpriority="high" alt="" />
-    <div class="hero-rise relative max-w-4xl mx-auto px-6 py-56 md:py-72">
+    <div class="hero-rise relative max-w-4xl mx-auto px-6 py-20 md:py-28">
       <nav class="breadcrumbs text-sm mb-4" aria-label="Breadcrumb">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><span aria-current="page">Menu</span></li>
+          <li><span aria-current="page">Flavors</span></li>
         </ul>
       </nav>
       <p class="eyebrow font-bold uppercase tracking-widest text-xs mb-3">Changes weekly</p>
-      <h1 class="font-display text-5xl md:text-7xl font-bold mb-4">Menu</h1>
+      <h1 class="font-display text-5xl md:text-7xl font-bold mb-4">Flavors</h1>
       <p class="text-lg max-w-xl">One sentence: how often it changes, and what decides it.</p>
     </div>
   </header>
