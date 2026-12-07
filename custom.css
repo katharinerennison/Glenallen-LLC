@@ -9,18 +9,48 @@
 }
 
 /**FONTS**/
-
-.gorditas-regular {
-  font-family: "Gorditas", serif;
+.cardo-regular {
+  font-family: "Cardo", serif;
   font-weight: 400;
   font-style: normal;
 }
 
-.encode-sans-semi-expanded-regular {
-  font-family: "Encode Sans Semi Expanded", sans-serif;
+.cardo-bold {
+  font-family: "Cardo", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.cardo-regular-italic {
+  font-family: "Cardo", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.istok-web-regular {
+  font-family: "Istok Web", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
+
+.istok-web-bold {
+  font-family: "Istok Web", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.istok-web-regular-italic {
+  font-family: "Istok Web", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.istok-web-bold-italic {
+  font-family: "Istok Web", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
 
 .card {
   background-color: #a18882;
@@ -52,5 +82,62 @@
 .page-hero img {
   width: 100%;
   height: 100%;
-  object-fit: contain !important;
+  object-fit: cover !important;
+  object-position: center;
+}
+
+/* Change the black background behind the hero image */
+.page-hero {
+  background-color: #D4777F !important;
+  /* Soft warm cream that blends right into your image */
+}
+
+/* Fix the invisible white text over the cream background */
+.page-hero,
+.page-hero h1,
+.page-hero p,
+.page-hero .breadcrumbs {
+  color: #5c1a24 !important;
+  /* Deep berry red */
+}
+
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* Decorative hero dividers */
+.page-hero {
+  position: relative;
+}
+
+.page-hero::before,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 3500px);
+  aspect-ratio: 6.4 / 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.page-hero::before {
+  top: 12px;
+  background-image: url("img/bow-divider.png");
+}
+
+.page-hero::after {
+  bottom: 12px;
+  background-image: url("img/strawberry-divider.png");
 }
