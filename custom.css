@@ -110,34 +110,3 @@
   background-position: center;
   background-repeat: no-repeat;
 }
-
-
-/* Decorative hero dividers */
-.page-hero {
-  position: relative;
-}
-
-.page-hero::before,
-.page-hero::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, 700px);
-  aspect-ratio: 6.4 / 1;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.page-hero::before {
-  top: 12px;
-  background-image: url("img/bow-divider.png");
-}
-
-.page-hero::after {
-  bottom: 12px;
-  background-image: url("img/strawberry-divider.png");
-}
