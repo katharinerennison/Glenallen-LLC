@@ -41,9 +41,6 @@
 
 
   <!-- ===== NAV ===== -->
-  <!-- Centered: the name in the middle, the links split either side.
-         It is on every page: change one, change all. -->
-  <!-- The nav is on each page twice, wide and phone: change one, change all. -->
   <nav class="navbar nav-over px-4 md:px-8" data-nav-over aria-label="Main">
     <div class="navbar-start flex-1 w-auto gap-1">
       <!-- ===== PHONE MENU ===== -->
@@ -102,7 +99,7 @@
       <nav class="breadcrumbs text-sm mb-4" aria-label="Breadcrumb">
       </nav>
       <h1 class="font-display text-5xl md:text-7xl font-bold mb-4">Glenallen Preserves</h1>
-      <p class="text-lg max-w-xl">Where we are, when we are open, and how to get a table.</p>
+      <p class="text-lg max-w-xl">Homemade jams and jellies, made to bring a little sweetness to every day.</p>
     </div>
   </header>
   <!-- ===== END HERO ===== -->
@@ -170,7 +167,6 @@
 
 
     <!-- ===== STORY ===== -->
-    <!-- Text one side, picture the other. On a phone the text comes first. -->
     <section class="bg-base-200">
       <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div data-reveal="left">
@@ -276,8 +272,7 @@
     </section>
     <!-- ===== END CAROUSEL ===== -->
 
-    <!-- ===== PRIVATE ===== -->
-    <!-- The second reason to visit. No events? Make it yours, or delete it. -->
+    <!-- ===== PRICES ===== -->
     <section class="max-w-6xl mx-auto px-6 pt-28 pb-20 md:py-28 grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
       <div class="md:col-span-3 grid grid-cols-2 gap-4" data-reveal="left">
         <img class="rounded-box col-span-2 aspect-[16/9] w-full object-cover shadow-lg" src="img/jars.png" width="1200"
@@ -319,10 +314,9 @@
           </svg></a>
       </div>
     </section>
-    <!-- ===== END PRIVATE ===== -->
+    <!-- ===== END PRICES ===== -->
 
     <!-- ===== QUOTE ===== -->
-    <!-- One real review with a name on it. -->
     <section class="bg-base-200 px-6 py-20 md:py-28">
       <figure class="max-w-3xl mx-auto text-center" data-reveal="zoom">
         <span class="inline-block text-primary mb-6"><svg class="size-10" viewBox="0 0 24 24" fill="none"
@@ -346,12 +340,47 @@
     <!-- The same ask as the hero, not a new one. -->
     <section class="bg-primary text-primary-content px-6 py-20 md:py-24">
       <div class="max-w-3xl mx-auto text-center" data-reveal>
-        <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Come and eat</h2>
-        <p class="mb-8 text-lg">One sentence. Reservations, walk-ins, or both — say which.</p>
-        <a class="btn btn-lg btn-neutral" href="visit.html#book">Book a table</a>
+        <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Find Your Favorite</h2>
+        <p class="mb-8 text-lg">Browse our catalog of handcrafted preserves.</p>
+        <a class="btn btn-lg btn-neutral confetti-btn" href="flavors.html#book">View Flavors</a>
       </div>
     </section>
+
     <!-- ===== END THE ASK ===== -->
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+      const bookTableBtns = Array.from(document.querySelectorAll("a, button, .btn")).filter(
+        (el) => el.textContent.trim() === "View Flavors"
+      );
+
+      bookTableBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (typeof confetti !== "function") return;
+
+          const rect = btn.getBoundingClientRect();
+          confetti({
+            particleCount: 60,
+            spread: 70,
+            origin: {
+              x: Math.min(Math.max((rect.left + rect.width / 2) / window.innerWidth, 0), 1),
+              y: Math.min(Math.max((rect.top + rect.height / 2) / window.innerHeight, 0), 1)
+            }
+          });
+
+          // Delay cross-page navigation briefly so the burst is visible
+          const href = btn.getAttribute("href");
+          if (href && !href.startsWith("#")) {
+            e.preventDefault();
+            setTimeout(() => {
+              window.location.href = href;
+            }, 350);
+          }
+        });
+      });
+    </script>
+
   </main>
 
   <!-- ===== FOOTER ===== -->
@@ -393,13 +422,11 @@
         <address class="not-italic space-y-2">
 
           <p><a class="link link-hover" href="tel:+12165550100">(216) 555-0100</a></p>
-          <p><a class="link link-hover" href="mailto:hello@example.com">glenallen.llc@gmail.com</a></p>
+          <p><a class="link link-hover" href="mailto:glenallen.llc@gmail.com">glenallen.llc@gmail.com</a></p>
 
         </address>
       </div>
       <!-- ===== NEWSLETTER ===== -->
-      <!-- Says thank you without sending (data-demo). Point action
-             at a real service and delete data-demo, or delete this block. -->
       <form data-demo>
         <h2 class="footer-title">The weekly newsletter</h2>
         <label class="sr-only" for="news-email">Email address</label>
@@ -420,15 +447,42 @@
 
   <!-- ===== BACK TO TOP ===== -->
   <!-- Hidden until js/site.js shows it, once you have scrolled. -->
-  <a class="to-top" href="#top" data-to-top hidden aria-label="Back to top"><svg class="size-5" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-      aria-hidden="true">
-      <path d="m5 12 7-7 7 7" />
-      <path d="M12 19V5" />
-    </svg></a>
+  <button class="jam-jar-btn" data-to-top aria-label="Back to top">
+    <div class="jar-container">
+      <div class="jar-lid"></div>
+      <div class="jar-body">
+        <div class="jam-fill" id="jamFill"></div>
+        <span class="arrow-icon">🍓</span>
+      </div>
+    </div>
+  </button>
+  <script>
+    const jamBtn = document.querySelector(".jam-jar-btn");
+    const jamFill = document.getElementById("jamFill");
 
-  <script src="js/site.js"></script>
-  <script src="js/hero-video.js"></script>
+    if (jamBtn && jamFill) {
+      const updateJamJar = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+
+        if (scrollTop > 150) {
+          jamBtn.classList.remove("is-hidden");
+        } else {
+          jamBtn.classList.add("is-hidden");
+        }
+
+        jamFill.style.height = `${scrollPercent}%`;
+      };
+
+      window.addEventListener("scroll", updateJamJar);
+      updateJamJar();
+
+      jamBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  </script>
 </body>
 
 </html>
