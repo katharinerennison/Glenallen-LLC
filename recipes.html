@@ -260,21 +260,33 @@
             <div>
               <h4 class="font-bold text-primary mb-3">Ingredients</h4>
               <ul class="list-disc pl-5 space-y-2">
-                <li>1 wheel of brie cheese</li>
-                <li>3 tablespoons of your favorite jam</li>
-                <li>¼ cup chopped pecans (optional)</li>
-                <li>Crackers or sliced bread</li>
+                <li>2¼ cups all-purpose flour</li>
+                <li>⅓ cup granulated sugar</li>
+                <li>1 teaspoon baking powder</li>
+                <li>½ teaspoon ground cinnamon</li>
+                <li>½ teaspoon salt</li>
+                <li>⅙ teaspoon freshly grated nutmeg</li>
+                <li>½ cup Greek yogurt</li>
+                <li>4 tablespoons unsalted butter (melted)</li>
+                <li>2 tablespoons whole milk</li>
+                <li>1 large egg</li>
+                <li>2 tsp pure vanilla extract</li>
+                <li>⅓ cup blackberry jam</li>
               </ul>
             </div>
             <div>
               <h4 class="font-bold text-primary mb-3">Instructions</h4>
               <ol class="list-decimal pl-5 space-y-2">
-                <li>Preheat oven to 350°F.</li>
-                <li>Place brie in a small oven-safe dish.</li>
-                <li>Spread jam over the top.</li>
-                <li>Add pecans if desired.</li>
-                <li>Bake until the cheese is warm and soft.</li>
-                <li>Serve with crackers or sliced bread.</li>
+                <li>Whisk flour, sugar, baking powder, cinnamon, nutmeg, and salt.</li>
+                <li>Whisk Greek yogurt, egg, milk, and vanilla separately.</li>
+                <li>Stir melted butter into the dry ingredients until crumbly.</li>
+                <li>Then mix in the wet ingredients until nearly combined.</li>
+                <li>Swirl in the blackberry filling gently and bring the dough together without overworking it.</li>
+                <li>Roll or pat dough on a floured surface to about ½-inch thick.</li>
+                <li>Cut bite-sized rounds (or cut donuts and save the center holes plus reworked scraps).</li>
+                <li>Heat oil in a deep pot or fryer to 375°F.</li>
+                <li>Fry in small batches for about 1½-2 minutes per side until golden and cooked through</li>
+                <li>Drain on paper towels and dust with powdered sugar while still warm.</li>
               </ol>
             </div>
           </div>
@@ -411,12 +423,42 @@
   <!-- ===== END FOOTER ===== -->
 
   <!-- ===== BACK TO TOP ===== -->
-  <a class="to-top" href="#top" data-to-top hidden aria-label="Back to top"><svg class="size-5" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-      aria-hidden="true">
-      <path d="m5 12 7-7 7 7" />
-      <path d="M12 19V5" />
-    </svg></a>
+  <button class="jam-jar-btn" data-to-top aria-label="Back to top">
+    <div class="jar-container">
+      <div class="jar-lid"></div>
+      <div class="jar-body">
+        <div class="jam-fill" id="jamFill"></div>
+        <span class="arrow-icon">🍓</span>
+      </div>
+    </div>
+  </button>
+  <script>
+    const jamBtn = document.querySelector(".jam-jar-btn");
+    const jamFill = document.getElementById("jamFill");
+
+    if (jamBtn && jamFill) {
+      const updateJamJar = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+
+        if (scrollTop > 150) {
+          jamBtn.classList.remove("is-hidden");
+        } else {
+          jamBtn.classList.add("is-hidden");
+        }
+
+        jamFill.style.height = `${scrollPercent}%`;
+      };
+
+      window.addEventListener("scroll", updateJamJar);
+      updateJamJar();
+
+      jamBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  </script>
   <!-- ===== END BACK TO TOP ===== -->
 
   <script src="js/site.js"></script>

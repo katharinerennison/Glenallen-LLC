@@ -525,13 +525,42 @@
   <!-- ===== END FOOTER ===== -->
 
   <!-- ===== BACK TO TOP ===== -->
-  <!-- Hidden until js/site.js shows it, once you have scrolled. -->
-  <a class="to-top" href="#top" data-to-top hidden aria-label="Back to top"><svg class="size-5" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-      aria-hidden="true">
-      <path d="m5 12 7-7 7 7" />
-      <path d="M12 19V5" />
-    </svg></a>
+  <button class="jam-jar-btn" data-to-top aria-label="Back to top">
+    <div class="jar-container">
+      <div class="jar-lid"></div>
+      <div class="jar-body">
+        <div class="jam-fill" id="jamFill"></div>
+        <span class="arrow-icon">🍓</span>
+      </div>
+    </div>
+  </button>
+  <script>
+    const jamBtn = document.querySelector(".jam-jar-btn");
+    const jamFill = document.getElementById("jamFill");
+
+    if (jamBtn && jamFill) {
+      const updateJamJar = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+
+        if (scrollTop > 150) {
+          jamBtn.classList.remove("is-hidden");
+        } else {
+          jamBtn.classList.add("is-hidden");
+        }
+
+        jamFill.style.height = `${scrollPercent}%`;
+      };
+
+      window.addEventListener("scroll", updateJamJar);
+      updateJamJar();
+
+      jamBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  </script>
 
   <script src="js/site.js"></script>
 </body>
